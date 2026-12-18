@@ -1,0 +1,469 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>For You My Girl</title>
+<meta name="claude:search" content="A romantic page in English that opens as a short chat. He says hello, she picks from three replies each time, and after a few messages the page asks whether he can court her. The finale has a beating heart, a love-letter card, a Yes button that grows while No runs away, and a quiet button to ask for time. Blush pink with hearts floating up. Similar to a 'will you be my valentine' or 'will you go out with me' page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* Layout: one centered column. A small heart and a chat thread come first, then the page swaps to a big beating heart over a love-letter card with the question. Hearts drift up the whole page. Single deliberate light look. */
+:root {
+  --blush: #ffeaf0;
+  --blush-2: #ffd0dd;
+  --paper: #fffafb;
+  --love: #d6204f;
+  --love-deep: #8f1236;
+  --ink: #4a1426;
+  --ink-soft: #7a3a50;
+  --line: rgba(143, 18, 54, 0.2);
+  --font-display: 'Dancing Script', 'Snell Roundhand', 'Brush Script MT', cursive;
+  --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(48rem 30rem at 50% 0%, #fff6f9 0%, transparent 70%), linear-gradient(180deg, var(--blush) 0%, var(--blush-2) 100%);
+  background-color: var(--blush);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--font-body);
+  padding-block: 2rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+main {
+  position: relative; z-index: 1;
+  max-width: 33rem; margin-inline: auto;
+  display: flex; flex-direction: column; align-items: center; gap: 1.25rem;
+  text-align: center;
+}
+
+/* Heart */
+.heart { width: min(8rem, 40vw); height: auto; display: block; overflow: visible; filter: drop-shadow(0 0.7rem 1.1rem rgba(214, 32, 79, 0.35)); transition: width 0.5s ease; }
+.chatting .heart { width: min(4.5rem, 26vw); }
+.pulse { transform-box: fill-box; transform-origin: 50% 55%; animation: beat 1.7s ease-in-out infinite; }
+.lit .pulse { animation-duration: 0.75s; }
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.1); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.07); }
+  70% { transform: scale(1); }
+}
+
+/* Headings */
+.eyebrow { margin: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--love); }
+h1, h2 { font-family: var(--font-display); font-weight: 700; margin: 0; color: var(--love-deep); text-wrap: balance; outline: none; }
+h1 { font-size: clamp(3rem, 14vw, 5rem); line-height: 1; }
+h1.mid { font-size: clamp(2.2rem, 9vw, 3rem); line-height: 1.05; }
+.gloss { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+
+.view { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; width: 100%; }
+.note { margin: 0; color: var(--ink-soft); text-wrap: pretty; }
+.note.small { font-size: 0.95rem; }
+
+/* Chat */
+.chat { width: 100%; display: flex; flex-direction: column; gap: 1rem; text-align: left; }
+.thread { display: flex; flex-direction: column; gap: 0.55rem; }
+.bubble { max-width: 86%; padding: 0.65rem 0.95rem; line-height: 1.45; border-radius: 1.1rem; overflow-wrap: anywhere; animation: rise 0.28s ease-out; }
+.bubble.him { align-self: flex-start; background: var(--paper); color: var(--ink); border-bottom-left-radius: 0.3rem; box-shadow: 0 0.2rem 0.7rem rgba(143, 18, 54, 0.12); }
+.bubble.her { align-self: flex-end; background: var(--love); color: #fff; border-bottom-right-radius: 0.3rem; }
+.typing { display: inline-flex; gap: 0.3rem; padding: 0.95rem 1rem; }
+.typing i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--ink-soft); opacity: 0.5; animation: dot 1s infinite ease-in-out; }
+.typing i:nth-child(2) { animation-delay: 0.15s; }
+.typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes dot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-0.3rem); opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
+.choices { display: flex; flex-direction: column; gap: 0.5rem; }
+.choices-label { margin: 0; text-align: right; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.choice-list { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; }
+.choice {
+  max-width: 92%; font: 600 1rem/1.35 var(--font-body); text-align: left; cursor: pointer;
+  padding: 0.7rem 1rem; border: 1.5px solid var(--love); border-radius: 1.1rem; border-bottom-right-radius: 0.3rem;
+  background: var(--paper); color: var(--love-deep);
+  transition: background 0.15s;
+}
+.choice:hover { background: var(--blush-2); }
+.choice:focus-visible, .btn:focus-visible, .later:focus-visible { outline: 3px solid var(--love-deep); outline-offset: 3px; }
+
+/* Letter */
+.letter {
+  position: relative; width: 100%; box-sizing: border-box; text-align: left;
+  background: var(--paper); border-radius: 0.5rem; padding: 1.6rem 1.5rem;
+  box-shadow: 0 0.9rem 2rem rgba(143, 18, 54, 0.16), 0 0.1rem 0.3rem rgba(143, 18, 54, 0.12);
+}
+.letter::before { content: ""; position: absolute; inset: 0.45rem; border: 1px dashed var(--line); border-radius: 0.3rem; pointer-events: none; }
+.letter p { margin: 0; color: var(--ink); text-wrap: pretty; position: relative; }
+.letter .sign { margin-top: 0.8rem; font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1.1; color: var(--love); }
+.vows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; position: relative; }
+.vows li { position: relative; padding-left: 1.7rem; color: var(--ink); }
+.vows li::before {
+  content: ""; position: absolute; left: 0; top: 0.38em; width: 1rem; height: 0.9rem; background: var(--love);
+  clip-path: path('M8 14.5 C2 9.5 0 7 0 4.6 C0 2 2 0 4.2 0 C5.9 0 7.3 0.9 8 2.3 C8.7 0.9 10.1 0 11.8 0 C14 0 16 2 16 4.6 C16 7 14 9.5 8 14.5 Z');
+  transform: scale(0.9); transform-origin: left top;
+}
+
+/* Buttons */
+.stage { position: relative; width: min(100%, 33rem); height: 13rem; touch-action: manipulation; }
+.btn {
+  position: absolute; font: 700 1.1rem/1 var(--font-body); cursor: pointer;
+  border-radius: 999px; border: 1.5px solid transparent;
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+}
+.yes {
+  width: 12rem; height: 3.3rem; left: calc(50% - 6rem); top: calc(50% - 1.65rem);
+  background: var(--love); color: #fff;
+  box-shadow: 0 0.5rem 1.4rem rgba(214, 32, 79, 0.4);
+  transition: transform 0.35s cubic-bezier(.3, 1.4, .5, 1), filter 0.2s;
+}
+.yes:hover { filter: brightness(1.07); }
+.no {
+  width: 7rem; height: 2.6rem; left: calc(50% - 3.5rem); top: calc(100% - 2.6rem);
+  background: transparent; color: var(--ink-soft); border-color: var(--line); font-weight: 600;
+  transition: left 0.28s ease-out, top 0.28s ease-out, transform 0.3s ease;
+}
+.tease { margin: 0; min-height: 1.6rem; color: var(--love-deep); font-style: italic; }
+.later {
+  background: none; border: 0; padding: 0.4rem 0.2rem; cursor: pointer;
+  font: 600 0.95rem/1.4 var(--font-body); color: var(--ink-soft);
+  text-decoration: underline; text-underline-offset: 0.25em; text-decoration-color: var(--line);
+}
+.later:hover { color: var(--love-deep); }
+
+.stamp { margin: 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--love); }
+footer { margin-top: 0.8rem; font-size: 0.88rem; color: var(--ink-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse, .typing i, .bubble { animation: none; }
+  .yes, .no, .heart { transition: none; }
+}
+</style>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main id="app" class="chatting">
+  <svg class="heart" viewBox="-4 -4 108 98" role="img" aria-label="A heart">
+    <defs>
+      <linearGradient id="hg" x1="20" y1="0" x2="80" y2="90" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ff8fae"/>
+        <stop offset="1" stop-color="#d6204f"/>
+      </linearGradient>
+    </defs>
+    <g class="pulse">
+      <path d="M50 85 C10 55 0 35 0 22 C0 8 12 0 25 0 C36 0 45 6 50 15 C55 6 64 0 75 0 C88 0 100 8 100 22 C100 35 90 55 50 85 Z" fill="url(#hg)"/>
+      <ellipse cx="27" cy="22" rx="11" ry="6.5" transform="rotate(-35 27 22)" fill="#fff" opacity="0.4"/>
+    </g>
+  </svg>
+
+  <p class="eyebrow" id="eyebrow">A message for you</p>
+
+  <section id="chat" class="chat" aria-label="Conversation">
+    <div class="thread" id="thread" role="log" aria-live="polite"></div>
+    <div class="choices" id="choices" hidden>
+      <p class="choices-label">Choose your reply</p>
+      <div class="choice-list" id="choiceList"></div>
+    </div>
+  </section>
+
+  <section id="ask" class="view" hidden aria-labelledby="q">
+    <h1 id="q" tabindex="-1">Can I court you?</h1>
+    <div class="letter">
+      <p>Hi! I know that distance might make things a little difficult, but I don't think it should stop me from expressing how I genuinely feel about you.
+
+I want you to know that my intentions are serious. Even though we're far from each other, I'd still like to make an effort to know you better, make time for you, and be someone you can trust.
+
+I'm not expecting you to feel the same way right away, and I don't want to rush you into anything. I just want the opportunity to show you how sincere I am, even through the distance.
+
+If you'll allow me, I'd like to court you. I know I can't always be physically present, but I promise to make an effort, communicate honestly, and be consistent with you. I hope distance won't stop us from discovering something beautiful together. ❤️</p>
+      <p class="sign">Yours, hopefully</p>
+    </div>
+    <div class="stage" id="stage">
+      <button class="btn yes" id="yesBtn" type="button">Yes, you can</button>
+      <button class="btn no" id="noBtn" type="button">No</button>
+    </div>
+    <p class="tease" id="tease" aria-live="polite"></p>
+    <button class="later" id="laterBtn" type="button">Let me think about it</button>
+  </section>
+
+  <section id="yes" class="view" hidden aria-labelledby="yesH">
+    <h1 class="mid" id="yesH" tabindex="-1">Thank you. You made my day.</h1>
+    <p class="note">There's no rush. Here is what I promise while I court you.</p>
+    <div class="letter">
+      <ul class="vows">
+        <li>I promise I won't give up on us just because things get difficult. I know there will be days when distance, misunderstandings, or life itself will make things challenging, but I want you to know that I'll always be willing to work things out with you. I'll be here to listen, understand, and support you, even on the days when you don't feel your best. I may not always be perfect, and I know I still have a lot to learn, but I'll always try to be someone you can count on.
+
+I don't want to be someone who is only there when everything is easy. I want to stay, make an effort, and face whatever comes our way together. I promise to be patient with you, respect your feelings, and never make you feel like your emotions are too much. Whenever we have misunderstandings, I hope we can talk about them instead of letting them push us apart. I'll always make time for you, even in the simplest ways, because I want you to feel that distance doesn't mean you're alone.
+
+I can't promise that I'll get everything right, but I can promise that I'll keep learning, growing, and becoming better, not just for myself but for us. I want to celebrate your little victories, comfort you on your difficult days, and be someone you can share both your happiness and worries with. I want us to build something genuine, where we both feel heard, respected, and appreciated. And someday, when distance is no longer between us, I hope we can look back and be proud that we never stopped making an effort for each other. Until then, I'll keep choosing to be here, one day at a time. ❤️</li>
+      </ul>
+    </div>
+    <p class="stamp" id="stamp"></p>
+    <p class="note small">Send me a screenshot so we can find more ways to get to know each other better, even with the distance between us. ❤️.</p>
+    <button class="later" type="button" data-reset>Back to the question</button>
+  </section>
+
+  <section id="later" class="view" hidden aria-labelledby="laterH">
+    <h1 class="mid" id="laterH" tabindex="-1">No pressure at all.</h1>
+    <p class="note">There's no pressure for you to feel the same way right away. I don't want to rush you or make you feel obligated to give me an answer. Take all the time you need. I'll respect your feelings and whatever decision you make. I just want you to know that I'm sincere about my intentions, and I'm willing to be patient while we get to know each other better. I don't expect everything to happen overnight because I believe genuine connections take time. I want us to enjoy getting to know each other without feeling like we have to force anything. I'll do my best to make you feel comfortable, respected, and appreciated. Whether it takes days or months, I'm willing to let things happen naturally. What matters to me is that we're both happy and comfortable with whatever we're building together. I hope you never feel pressured to change yourself or pretend to feel something you don't. I want you to be yourself around me, because that's the person I want to know. ❤️</p>
+    <button class="later" type="button" data-reset>Back to the question</button>
+  </section>
+
+  <footer>Made with nervous hands and a hopeful heart.</footer>
+</main>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var app = $('#app'), eyebrow = $('#eyebrow');
+  var views = { chat: $('#chat'), ask: $('#ask'), yes: $('#yes'), later: $('#later') };
+  var stage = $('#stage'), yesBtn = $('#yesBtn'), noBtn = $('#noBtn');
+  var tease = $('#tease'), stamp = $('#stamp');
+  var thread = $('#thread'), choicesBox = $('#choices'), choiceList = $('#choiceList');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- The conversation. Edit the words here. ---------- */
+  var script = [
+    {
+      him: "Hi, it's me. Got a minute?",
+      opts: [
+        { t: "Sure, what's up?", r: "Thank you. I promise it's worth it." },
+        { t: "Depends. Who is this?", r: "Fair question. It's me, the one who made this page for you, my name is Andrea." },
+        { t: "I'm a little busy...", r: "That's okay. It'll only take a minute, and I think you'll like it." }
+      ]
+    },
+    {
+      him: "I've been wanting to tell you something for a while.",
+      opts: [
+        { t: "Okay, I'm listening.", r: "Good. Thank you for listening." },
+        { t: "Is this going to be embarrassing?", r: "A little. I'm already blushing." },
+        { t: "You're making me nervous.", r: "Same. My hands are shaking as I type this." }
+      ]
+    },
+    {
+      him: "You make my ordinary days feel lighter, even through a screen.",
+      opts: [
+        { t: "That's sweet.", r: "I mean every word." },
+        { t: "Where is this going?", r: "Almost there." },
+        { t: "Keep going.", r: "Okay. Here goes." }
+      ]
+    }
+  ];
+  var finalLine = "I have a question I've been practicing for days.";
+
+  function wait(fn, ms) { return setTimeout(fn, reduce ? 200 : ms); }
+  function keepInView(el) { el.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }
+
+  function bubble(text, who) {
+    var b = document.createElement('div');
+    b.className = 'bubble ' + who;
+    b.textContent = text;
+    thread.appendChild(b);
+    return b;
+  }
+
+  function say(text, done) {
+    var t = document.createElement('div');
+    t.className = 'bubble him typing';
+    t.setAttribute('aria-hidden', 'true');
+    t.innerHTML = '<i></i><i></i><i></i>';
+    thread.appendChild(t);
+    keepInView(t);
+    wait(function () {
+      t.remove();
+      keepInView(bubble(text, 'him'));
+      if (done) done();
+    }, Math.min(650 + text.length * 16, 1900));
+  }
+
+  function offer(i, first) {
+    choiceList.textContent = '';
+    script[i].opts.forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'choice';
+      b.textContent = o.t;
+      b.addEventListener('click', function () { pick(i, o); });
+      choiceList.appendChild(b);
+    });
+    choicesBox.hidden = false;
+    if (!first) {
+      keepInView(choicesBox);
+      choiceList.firstChild.focus({ preventScroll: true });
+    }
+  }
+
+  function pick(i, o) {
+    choicesBox.hidden = true;
+    choiceList.textContent = '';
+    keepInView(bubble(o.t, 'her'));
+    say(o.r, function () {
+      if (i + 1 < script.length) {
+        say(script[i + 1].him, function () { offer(i + 1, false); });
+      } else {
+        say(finalLine, function () {
+          wait(function () {
+            show('ask', 'For you');
+            window.scrollTo(0, 0);
+          }, 1500);
+        });
+      }
+    });
+  }
+
+  bubble(script[0].him, 'him');
+  offer(0, true);
+
+  /* ---------- Views ---------- */
+  function show(name, label) {
+    Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
+    if (name !== 'chat') app.classList.remove('chatting');
+    eyebrow.textContent = label;
+    var h = views[name].querySelector('h1');
+    if (h) h.focus();
+  }
+
+  /* ---------- The running No button ---------- */
+  var tries = 0;
+  var lines = [
+    'Oops, too slow.',
+    'Are you sure?',
+    'Try again.',
+    'It really does not want to be clicked.',
+    'Look how big Yes got.',
+    'Okay, just press Yes.'
+  ];
+
+  function dodge() {
+    tries++;
+    var w = noBtn.offsetWidth, h = noBtn.offsetHeight;
+    var sw = stage.clientWidth, sh = stage.clientHeight;
+    var maxX = Math.max(0, sw - w), maxY = Math.max(0, sh - h);
+    var yw = yesBtn.offsetWidth, yh = yesBtn.offsetHeight;
+    var scale = Math.min(1 + 0.08 * tries, 1.55, (sw * 0.85) / yw);
+    var cx = yesBtn.offsetLeft + yw / 2, cy = yesBtn.offsetTop + yh / 2;
+    var yr = { l: cx - yw * scale / 2 - 10, r: cx + yw * scale / 2 + 10, t: cy - yh * scale / 2 - 10, b: cy + yh * scale / 2 + 10 };
+    var curX = noBtn.offsetLeft, curY = noBtn.offsetTop;
+    var x = 0, y = 0, ok = false;
+    for (var i = 0; i < 40 && !ok; i++) {
+      x = Math.random() * maxX; y = Math.random() * maxY;
+      var hit = !(x + w < yr.l || x > yr.r || y + h < yr.t || y > yr.b);
+      ok = !hit && Math.hypot(x - curX, y - curY) > w * 0.9;
+    }
+    if (!ok) { x = curX < sw / 2 ? maxX : 0; y = curY < sh / 2 ? maxY : 0; }
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+    noBtn.style.transform = 'scale(' + Math.max(0.6, 1 - 0.05 * tries) + ')';
+    yesBtn.style.transform = 'scale(' + scale + ')';
+    tease.textContent = lines[Math.min(tries - 1, lines.length - 1)];
+  }
+
+  noBtn.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') dodge(); });
+  noBtn.addEventListener('pointerdown', function (e) { e.preventDefault(); dodge(); });
+  noBtn.addEventListener('click', function (e) { if (e.detail === 0) dodge(); });
+
+  function fmt(d) {
+    try { return d.toLocaleString('en', { dateStyle: 'long', timeStyle: 'short' }); }
+    catch (e) { return d.toLocaleString(); }
+  }
+
+  yesBtn.addEventListener('click', function () {
+    stamp.textContent = 'You said yes on ' + fmt(new Date());
+    app.classList.add('lit');
+    show('yes', 'Your answer');
+    burst();
+  });
+
+  $('#laterBtn').addEventListener('click', function () { show('later', 'No pressure'); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-reset]'), function (b) {
+    b.addEventListener('click', function () {
+      tries = 0;
+      noBtn.removeAttribute('style');
+      yesBtn.removeAttribute('style');
+      tease.textContent = '';
+      app.classList.remove('lit');
+      show('ask', 'For you');
+      window.scrollTo(0, 0);
+    });
+  });
+
+  /* ---------- Floating hearts and confetti ---------- */
+  var cv = $('#sky'), ctx = cv.getContext('2d');
+  var W = 0, H = 0, floaters = [], parts = [];
+  var pinks = ['#ff8fae', '#ff5c85', '#ffb3c6', '#e8456f'];
+  for (var i = 0; i < 26; i++) {
+    floaters.push({
+      x: Math.random(), y: Math.random(), s: 6 + Math.random() * 14,
+      sp: 0.25 + Math.random() * 0.6, amp: 8 + Math.random() * 18, ph: Math.random() * 6.28,
+      a: 0.2 + Math.random() * 0.3, c: pinks[i % pinks.length]
+    });
+  }
+
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (reduce) draw(0);
+  }
+
+  function heart(s) {
+    ctx.beginPath();
+    ctx.moveTo(0, s * 0.35);
+    ctx.bezierCurveTo(-s, -s * 0.3, -s * 0.45, -s, 0, -s * 0.45);
+    ctx.bezierCurveTo(s * 0.45, -s, s, -s * 0.3, 0, s * 0.35);
+    ctx.fill();
+  }
+
+  function burst() {
+    if (reduce) return;
+    var cols = ['#d6204f', '#ff5c85', '#ff8fae', '#ffffff', '#ffb3c6'];
+    for (var i = 0; i < 140; i++) {
+      var a = Math.random() * Math.PI * 2, v = 3 + Math.random() * 7;
+      parts.push({
+        x: W / 2, y: H * 0.4, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4,
+        s: 6 + Math.random() * 12, c: cols[i % cols.length], h: Math.random() < 0.7,
+        life: 0, max: 140 + Math.random() * 100, rot: (Math.random() - 0.5) * 1.2, vr: (Math.random() - 0.5) * 0.12
+      });
+    }
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < floaters.length; i++) {
+      var f = floaters[i];
+      if (!reduce) { f.y -= f.sp / H * 1.6; if (f.y < -0.05) { f.y = 1.05; f.x = Math.random(); } }
+      ctx.globalAlpha = f.a;
+      ctx.fillStyle = f.c;
+      ctx.save();
+      ctx.translate(f.x * W + (reduce ? 0 : Math.sin(t * 0.0008 * f.sp + f.ph) * f.amp), f.y * H);
+      heart(f.s);
+      ctx.restore();
+    }
+    for (var j = parts.length - 1; j >= 0; j--) {
+      var p = parts[j];
+      p.vx *= 0.985; p.vy += 0.16; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life++;
+      if (p.life > p.max) { parts.splice(j, 1); continue; }
+      ctx.globalAlpha = 1 - p.life / p.max;
+      ctx.fillStyle = p.c;
+      ctx.save();
+      ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      if (p.h) heart(p.s); else ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function loop(t) { draw(t); requestAnimationFrame(loop); }
+  window.addEventListener('resize', size);
+  size();
+  if (!reduce) requestAnimationFrame(loop);
+})();
+</script>
+
+</body></html>
